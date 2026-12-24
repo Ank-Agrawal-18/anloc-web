@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
-import { PublicPage } from '../types/orenzo';
+import { PublicPage } from '../types/anloc';
 import { BrandLogo } from './BrandLogo';
 
 interface PublicLayoutProps {

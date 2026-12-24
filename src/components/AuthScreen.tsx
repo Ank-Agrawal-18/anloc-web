@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { ArrowLeft, Building2, Home, Info, Lock, Phone, ShieldAlert } from 'lucide-react';
-import { UserRole, UserSession } from '../types/orenzo';
+import { UserRole, UserSession } from '../types/anloc';
 import { BrandLogo } from './BrandLogo';
 import { createId } from '../data/store';
 

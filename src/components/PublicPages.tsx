@@ -17,7 +17,7 @@ import {
   BedDouble,
   BellRing,
 } from 'lucide-react';
-import { PublicPage, SupportTicket } from '../types/orenzo';
+import { PublicPage, SupportTicket } from '../types/anloc';
 import {
   HERO_IMAGE_URL,
   LANDLORD_IMAGE_URL,

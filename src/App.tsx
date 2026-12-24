@@ -6,7 +6,7 @@ import {
   PublicPage,
   SupportTicket,
   UserSession,
-} from './types/orenzo';
+} from './types/anloc';
 import {
   SESSION_KEY,
   createSamplePreviewDatabase,

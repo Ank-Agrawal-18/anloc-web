@@ -1,5 +1,5 @@
 import { Printer, X, CheckCircle2 } from 'lucide-react';
-import { PaymentRecord, Property, Room, TenantRecord } from '../types/orenzo';
+import { PaymentRecord, Property, Room, TenantRecord } from '../types/anloc';
 import { BrandLogo } from './BrandLogo';
 import { formatDate, formatINR } from '../data/store';
 

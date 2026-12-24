@@ -1,5 +1,5 @@
 import { ExternalLink } from 'lucide-react';
-import { SponsoredAd, UserRole } from '../types/orenzo';
+import { SponsoredAd, UserRole } from '../types/anloc';
 import { adCategoryLabel } from '../data/store';
 
 // Only displays active, admin-created advertisements.

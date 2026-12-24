@@ -18,7 +18,7 @@ import {
   SupportTicket,
   TenantSection,
   UserSession,
-} from '../types/orenzo';
+} from '../types/anloc';
 import { createId, formatDate, formatINR } from '../data/store';
 import { BrandLogo } from './BrandLogo';
 import { SemanticStatus } from './StatusText';

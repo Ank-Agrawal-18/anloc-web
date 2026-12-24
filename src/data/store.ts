@@ -1,14 +1,14 @@
-import { AnlocDatabase, RentSchedule, PropertyType, AdCategory } from '../types/orenzo';
+import { AnlocDatabase, RentSchedule, PropertyType, AdCategory } from '../types/anloc';
 
-export const STORAGE_KEY = 'orenzo_workspace_v1';
-export const SESSION_KEY = 'orenzo_session_v1';
+export const STORAGE_KEY = 'anloc_workspace_v1';
+export const SESSION_KEY = 'anloc_session_v1';
 
 export const ANLOC_LOGO_URL = '/assets/aistudio/WhatsApp_Image_2026-12-22_at_5.40.50_PM_ad30e96b.jpeg';
 
-export const HERO_IMAGE_URL = '/src/assets/images/hero_orenzo_rental_1798100081802.jpg';
-export const LANDLORD_IMAGE_URL = '/src/assets/images/orenzo_landlord_suite_1798100080818.jpg';
-export const PG_IMAGE_URL = '/src/assets/images/orenzo_pg_living_1798100080614.jpg';
-export const TENANT_IMAGE_URL = '/src/assets/images/orenzo_tenant_home_1798100081625.jpg';
+export const HERO_IMAGE_URL = '/src/assets/images/hero_anloc_rental_1798100081802.jpg';
+export const LANDLORD_IMAGE_URL = '/src/assets/images/anloc_landlord_suite_1798100080818.jpg';
+export const PG_IMAGE_URL = '/src/assets/images/anloc_pg_living_1798100080614.jpg';
+export const TENANT_IMAGE_URL = '/src/assets/images/anloc_tenant_home_1798100081625.jpg';
 
 export function formatINR(amount: number): string {
   return new Intl.NumberFormat('en-IN', {

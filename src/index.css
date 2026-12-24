@@ -47,7 +47,7 @@
 }
 
 /* Smooth subtle settle transitions */
-@keyframes orenzoFadeIn {
+@keyframes anlocFadeIn {
   from {
     opacity: 0;
     transform: translateY(6px);
@@ -59,7 +59,7 @@
 }
 
 .animate-fade-in {
-  animation: orenzoFadeIn 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: anlocFadeIn 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 /* Hide scrollbars cleanly on horizontal mobile strips */

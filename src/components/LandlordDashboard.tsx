@@ -48,7 +48,7 @@ import {
   SupportTicket,
   TenantRecord,
   UserSession,
-} from '../types/orenzo';
+} from '../types/anloc';
 import {
   computeMonthlySummary,
   createId,
@@ -1574,7 +1574,7 @@ export function LandlordDashboard({
                   desc: 'Expected, received, pending, and overdue rent schedules with due dates and references.',
                   onExport: () =>
                     exportToCsv(
-                      'orenzo-rent-report.csv',
+                      'anloc-rent-report.csv',
                       ['Tenant', 'Month', 'Due Date', 'Amount INR', 'Status', 'Reference'],
                       schedules.map((s) => [
                         tenants.find((t) => t.id === s.tenantId)?.fullName || '',
@@ -1591,7 +1591,7 @@ export function LandlordDashboard({
                   desc: 'Unpaid tenant balances prioritised for follow-up and reminder scheduling.',
                   onExport: () =>
                     exportToCsv(
-                      'orenzo-pending-overdue.csv',
+                      'anloc-pending-overdue.csv',
                       ['Tenant', 'Mobile', 'Due Date', 'Amount INR', 'Status'],
                       schedules
                         .filter((s) => s.status !== 'paid')
@@ -1606,7 +1606,7 @@ export function LandlordDashboard({
                   desc: 'Property-wise maintenance, electricity, staff, internet, and housekeeping expenses.',
                   onExport: () =>
                     exportToCsv(
-                      'orenzo-expenses-report.csv',
+                      'anloc-expenses-report.csv',
                       ['Date', 'Property', 'Category', 'Amount INR', 'Description'],
                       expenses.map((e) => [
                         e.date,

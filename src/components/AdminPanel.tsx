@@ -24,7 +24,7 @@ import {
   AnlocDatabase,
   SponsoredAd,
   UserSession,
-} from '../types/orenzo';
+} from '../types/anloc';
 import {
   adCategoryLabel,
   createId,
@@ -138,7 +138,7 @@ export function AdminPanel({
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'orenzo-supabase-schema.sql';
+    a.download = 'anloc-supabase-schema.sql';
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
@@ -603,7 +603,7 @@ export function AdminPanel({
                 type="button"
                 onClick={() => {
                   exportToCsv(
-                    'orenzo-admin-transactions.csv',
+                    'anloc-admin-transactions.csv',
                     ['Order ID', 'Reference', 'Amount INR', 'Method', 'Status'],
                     db.payments.map((p) => [p.orderId, p.referenceId, p.amount, p.method, p.status])
                   );
