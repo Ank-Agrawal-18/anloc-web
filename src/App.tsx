@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import {
   AppView,
   IntegrationStatusResponse,
-  OrenzoDatabase,
+  AnlocDatabase,
   PublicPage,
   SupportTicket,
   UserSession,
@@ -32,7 +32,7 @@ function loadSession(): UserSession | null {
 
 export default function App() {
   const [session, setSession] = useState<UserSession | null>(() => loadSession());
-  const [db, setDb] = useState<OrenzoDatabase>(() => loadDatabase());
+  const [db, setDb] = useState<AnlocDatabase>(() => loadDatabase());
   const [view, setView] = useState<AppView>(() => {
     const existing = loadSession();
     if (!existing) return { kind: 'public', page: 'home' };
@@ -82,7 +82,7 @@ export default function App() {
   }, []);
 
   const handleUpdateDb = useCallback(
-    (updater: (prev: OrenzoDatabase) => OrenzoDatabase) => {
+    (updater: (prev: AnlocDatabase) => AnlocDatabase) => {
       setDb((prev) => updater(prev));
     },
     []
@@ -102,7 +102,7 @@ export default function App() {
   const handleLogout = useCallback(() => {
     setSession(null);
     setView({ kind: 'public', page: 'home' });
-    notify('info', 'Signed out of ORENZO workspace.');
+    notify('info', 'Signed out of ANLOC workspace.');
   }, [notify]);
 
   const handleLoadSamplePreview = useCallback(() => {

@@ -46,7 +46,7 @@ function getIntegrationStatus() {
     sms: {
       configured: Boolean(process.env.SMS_PROVIDER && process.env.SMS_API_KEY),
       provider: process.env.SMS_PROVIDER || null,
-      senderId: process.env.SMS_SENDER_ID || 'ORENZO',
+      senderId: process.env.SMS_SENDER_ID || 'ANLOC',
       label: 'SMS OTP & Automated Reminders',
       envVars: ['SMS_PROVIDER', 'SMS_API_KEY', 'SMS_SENDER_ID', 'SMS_OTP_TEMPLATE_ID'],
     },
@@ -56,7 +56,7 @@ function getIntegrationStatus() {
 app.get('/api/health', (_req, res) => {
   res.json({
     status: 'ok',
-    service: 'ORENZO API',
+    service: 'ANLOC API',
     timestamp: new Date().toISOString(),
     integrations: getIntegrationStatus(),
   });
@@ -349,11 +349,11 @@ async function startServer() {
   }
 
   app.listen(PORT, '0.0.0.0', () => {
-    console.log(`ORENZO server listening on http://localhost:${PORT}`);
+    console.log(`ANLOC server listening on http://localhost:${PORT}`);
   });
 }
 
 startServer().catch((err) => {
-  console.error('Failed to start ORENZO server:', err);
+  console.error('Failed to start ANLOC server:', err);
   process.exit(1);
 });

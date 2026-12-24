@@ -227,7 +227,7 @@ export function PublicLayout({
           </div>
 
           <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-400">
-            <p>© {new Date().getFullYear()} ORENZO. All rights reserved.</p>
+            <p>© {new Date().getFullYear()} ANLOC. All rights reserved.</p>
             <p>
               [Registered entity name & office address placeholder — update before public launch]
             </p>

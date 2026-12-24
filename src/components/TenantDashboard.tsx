@@ -13,7 +13,7 @@ import {
 } from 'lucide-react';
 import {
   MaintenanceRequest,
-  OrenzoDatabase,
+  AnlocDatabase,
   PaymentRecord,
   SupportTicket,
   TenantSection,
@@ -28,9 +28,9 @@ import { SponsoredSlot } from './SponsoredSlot';
 interface TenantDashboardProps {
   session: UserSession;
   section: TenantSection;
-  db: OrenzoDatabase;
+  db: AnlocDatabase;
   onChangeSection: (section: TenantSection) => void;
-  onUpdateDb: (updater: (prev: OrenzoDatabase) => OrenzoDatabase) => void;
+  onUpdateDb: (updater: (prev: AnlocDatabase) => AnlocDatabase) => void;
   onUpdateSession: (next: UserSession) => void;
   onLoadSamplePreview: () => void;
   onLogout: () => void;

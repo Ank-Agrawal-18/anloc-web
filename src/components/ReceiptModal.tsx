@@ -111,7 +111,7 @@ export function ReceiptModal({
           </dl>
 
           <div className="pt-4 border-t border-slate-200 text-xs text-slate-500 leading-relaxed">
-            {payment.note || 'Generated digitally through ORENZO.'} This receipt template contains no invented tax registrations or statutory claims. Replace landlord PAN / address placeholders before official HRA submission.
+            {payment.note || 'Generated digitally through ANLOC.'} This receipt template contains no invented tax registrations or statutory claims. Replace landlord PAN / address placeholders before official HRA submission.
           </div>
         </div>
       </div>

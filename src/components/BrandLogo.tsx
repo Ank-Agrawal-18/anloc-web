@@ -1,4 +1,4 @@
-import { ORENZO_LOGO_URL } from '../data/store';
+import { ANLOC_LOGO_URL } from '../data/store';
 
 interface BrandLogoProps {
   tone?: 'light' | 'dark';
@@ -21,15 +21,15 @@ export function BrandLogo({ tone = 'light', size = 'md', showText = true, onClic
         }`}
       >
         <img
-          src={ORENZO_LOGO_URL}
-          alt="ORENZO official logo"
+          src={ANLOC_LOGO_URL}
+          alt="ANLOC official logo"
           referrerPolicy="no-referrer"
           className="h-full w-full object-contain"
         />
       </span>
       {showText && (
         <span className={`${textClass} font-bold tracking-tight ${colorClass} whitespace-nowrap shrink-0`}>
-          ORENZO
+          ANLOC
         </span>
       )}
     </span>

@@ -39,7 +39,7 @@ import {
   IntegrationStatusResponse,
   LandlordSection,
   MaintenanceRequest,
-  OrenzoDatabase,
+  AnlocDatabase,
   PaymentRecord,
   Property,
   PropertyType,
@@ -65,10 +65,10 @@ import { SponsoredSlot } from './SponsoredSlot';
 interface LandlordDashboardProps {
   session: UserSession;
   section: LandlordSection;
-  db: OrenzoDatabase;
+  db: AnlocDatabase;
   integrationStatus: IntegrationStatusResponse | null;
   onChangeSection: (section: LandlordSection) => void;
-  onUpdateDb: (updater: (prev: OrenzoDatabase) => OrenzoDatabase) => void;
+  onUpdateDb: (updater: (prev: AnlocDatabase) => AnlocDatabase) => void;
   onUpdateSession: (next: UserSession) => void;
   onLoadSamplePreview: () => void;
   onLogout: () => void;
@@ -1801,7 +1801,7 @@ export function LandlordDashboard({
               onSubmit={handleSupportSubmit}
               className="max-w-xl bg-white rounded-xl border border-slate-200/80 p-6 space-y-4"
             >
-              <h2 className="text-base font-semibold text-[#101D3A]">Contact ORENZO Support</h2>
+              <h2 className="text-base font-semibold text-[#101D3A]">Contact ANLOC Support</h2>
               <div>
                 <label className="block text-xs font-medium text-slate-700 mb-1">Subject</label>
                 <input

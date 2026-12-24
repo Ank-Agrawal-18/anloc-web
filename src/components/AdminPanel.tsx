@@ -21,7 +21,7 @@ import {
   AdCategory,
   AdminSection,
   IntegrationStatusResponse,
-  OrenzoDatabase,
+  AnlocDatabase,
   SponsoredAd,
   UserSession,
 } from '../types/orenzo';
@@ -39,10 +39,10 @@ import { SemanticStatus } from './StatusText';
 interface AdminPanelProps {
   session: UserSession;
   section: AdminSection;
-  db: OrenzoDatabase;
+  db: AnlocDatabase;
   integrationStatus: IntegrationStatusResponse | null;
   onChangeSection: (section: AdminSection) => void;
-  onUpdateDb: (updater: (prev: OrenzoDatabase) => OrenzoDatabase) => void;
+  onUpdateDb: (updater: (prev: AnlocDatabase) => AnlocDatabase) => void;
   onLogout: () => void;
   onNotify: (tone: 'success' | 'error' | 'info', text: string) => void;
 }
@@ -158,7 +158,7 @@ export function AdminPanel({
           <BrandLogo tone="dark" size="sm" onClick={() => onChangeSection('dashboard')} />
         </div>
         <div className="px-5 py-3 border-b border-white/10 text-xs">
-          <p className="font-semibold text-white">ORENZO Admin Console</p>
+          <p className="font-semibold text-white">ANLOC Admin Console</p>
           <p className="text-slate-400 truncate">{session.fullName}</p>
         </div>
         <nav className="flex-1 overflow-y-auto py-3 px-3 space-y-0.5">
@@ -487,7 +487,7 @@ export function AdminPanel({
               <div className="lg:col-span-7 space-y-4">
                 {db.sponsoredAds.length === 0 ? (
                   <div className="bg-white rounded-xl border border-slate-200/80 p-8 text-center text-sm text-slate-500">
-                    No advertisements configured. Because ORENZO never shows fake ads or fake advertisers, sponsored slots remain completely hidden until you add an approved partner here.
+                    No advertisements configured. Because ANLOC never shows fake ads or fake advertisers, sponsored slots remain completely hidden until you add an approved partner here.
                   </div>
                 ) : (
                   db.sponsoredAds.map((ad) => (

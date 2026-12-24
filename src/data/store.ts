@@ -1,9 +1,9 @@
-import { OrenzoDatabase, RentSchedule, PropertyType, AdCategory } from '../types/orenzo';
+import { AnlocDatabase, RentSchedule, PropertyType, AdCategory } from '../types/orenzo';
 
 export const STORAGE_KEY = 'orenzo_workspace_v1';
 export const SESSION_KEY = 'orenzo_session_v1';
 
-export const ORENZO_LOGO_URL = '/assets/aistudio/WhatsApp_Image_2026-12-22_at_5.40.50_PM_ad30e96b.jpeg';
+export const ANLOC_LOGO_URL = '/assets/aistudio/WhatsApp_Image_2026-12-22_at_5.40.50_PM_ad30e96b.jpeg';
 
 export const HERO_IMAGE_URL = '/src/assets/images/hero_orenzo_rental_1798100081802.jpg';
 export const LANDLORD_IMAGE_URL = '/src/assets/images/orenzo_landlord_suite_1798100080818.jpg';
@@ -63,7 +63,7 @@ export function createId(prefix: string): string {
 // Empty-by-default production-honest state.
 // Users start cleanly with zero fake user records; they can add real records
 // OR explicitly click "Load Sample Portfolio (Preview)" inside the workspace.
-export function createEmptyDatabase(): OrenzoDatabase {
+export function createEmptyDatabase(): AnlocDatabase {
   return {
     users: [],
     properties: [],
@@ -86,7 +86,7 @@ export function createEmptyDatabase(): OrenzoDatabase {
 }
 
 // Optional explicit preview dataset (never presented as real live user data).
-export function createSamplePreviewDatabase(landlordId: string): OrenzoDatabase {
+export function createSamplePreviewDatabase(landlordId: string): AnlocDatabase {
   const prop1 = 'prop_sample_residency';
   const prop2 = 'prop_sample_pg';
 
@@ -466,11 +466,11 @@ export function createSamplePreviewDatabase(landlordId: string): OrenzoDatabase 
   };
 }
 
-export function loadDatabase(): OrenzoDatabase {
+export function loadDatabase(): AnlocDatabase {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return createEmptyDatabase();
-    const parsed = JSON.parse(raw) as Partial<OrenzoDatabase>;
+    const parsed = JSON.parse(raw) as Partial<AnlocDatabase>;
     return {
       ...createEmptyDatabase(),
       ...parsed,
@@ -484,7 +484,7 @@ export function loadDatabase(): OrenzoDatabase {
   }
 }
 
-export function saveDatabase(db: OrenzoDatabase): void {
+export function saveDatabase(db: AnlocDatabase): void {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
   } catch {

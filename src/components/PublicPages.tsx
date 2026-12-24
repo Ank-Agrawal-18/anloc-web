@@ -88,15 +88,15 @@ const FEATURES_LIST = [
 
 const FAQ_ITEMS = [
   {
-    q: 'How do rent payments work on ORENZO?',
-    a: 'ORENZO is architected for Cashfree Payments using server-side order verification and signed webhooks. Rent is never marked paid simply because a button is clicked or a screenshot is uploaded. Live payment processing activates once valid Cashfree credentials and direct settlement onboarding are configured.',
+    q: 'How do rent payments work on ANLOC?',
+    a: 'ANLOC is architected for Cashfree Payments using server-side order verification and signed webhooks. Rent is never marked paid simply because a button is clicked or a screenshot is uploaded. Live payment processing activates once valid Cashfree credentials and direct settlement onboarding are configured.',
   },
   {
-    q: 'Does ORENZO hold landlord rental funds?',
+    q: 'Does ANLOC hold landlord rental funds?',
     a: 'No. The platform architecture is designed for compliant direct settlement to landlords once payment gateway onboarding is completed, rather than pooling or holding customer rent funds.',
   },
   {
-    q: 'Is ORENZO suitable for PG and hostel owners?',
+    q: 'Is ANLOC suitable for PG and hostel owners?',
     a: 'Yes. Landlords can create PG and hostel properties with multiple floors, multi-sharing rooms, and individual bed-level occupancy tracking alongside security deposits and property-wise expense records.',
   },
   {
@@ -108,8 +108,8 @@ const FAQ_ITEMS = [
     a: 'The interface supports Indian +91 mobile numbers, 6-digit OTP entry, resend countdown timers, and reminder schedules. Live SMS delivery activates once a DLT-approved SMS provider (such as MSG91 or Twilio) is configured on the server.',
   },
   {
-    q: 'Why does ORENZO mention sponsored cards?',
-    a: 'ORENZO is free for landlords and tenants during launch. Optional, admin-approved sponsored cards for relevant home services (furniture, broadband, cleaning, moving) are clearly labelled Sponsored and are never placed near payment confirmation flows.',
+    q: 'Why does ANLOC mention sponsored cards?',
+    a: 'ANLOC is free for landlords and tenants during launch. Optional, admin-approved sponsored cards for relevant home services (furniture, broadband, cleaning, moving) are clearly labelled Sponsored and are never placed near payment confirmation flows.',
   },
 ];
 
@@ -201,7 +201,7 @@ function HomePage({
                   src={HERO_IMAGE_URL}
                   alt="Indian landlord and tenant reviewing digital rental agreement together in a sunlit modern apartment"
                   className="w-full h-full object-cover"
-                  fallbackTitle="ORENZO — Landlord & Tenant Workspace"
+                  fallbackTitle="ANLOC — Landlord & Tenant Workspace"
                 />
               </div>
             </div>
@@ -224,7 +224,7 @@ function HomePage({
           </div>
           <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
             <div className="bg-white rounded-xl border border-slate-200/80 p-6 space-y-2.5">
-              <h3 className="text-base font-semibold text-[#101D3A]">Before ORENZO</h3>
+              <h3 className="text-base font-semibold text-[#101D3A]">Before ANLOC</h3>
               <ul className="space-y-2 text-sm text-slate-600">
                 <li>· Unverified payment screenshots scattered across chats</li>
                 <li>· Missed due dates and awkward manual reminders</li>
@@ -233,7 +233,7 @@ function HomePage({
               </ul>
             </div>
             <div className="bg-[#101D3A] text-white rounded-xl p-6 space-y-2.5">
-              <h3 className="text-base font-semibold text-white">With ORENZO</h3>
+              <h3 className="text-base font-semibold text-white">With ANLOC</h3>
               <ul className="space-y-2 text-sm text-slate-200">
                 <li>· Structured monthly rent schedules with clear status</li>
                 <li>· Automated reminders that stop on verified payment</li>
@@ -387,7 +387,7 @@ function HomePage({
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20 space-y-10">
           <div className="text-center max-w-2xl mx-auto space-y-2">
             <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#101D3A]">
-              How ORENZO works
+              How ANLOC works
             </h2>
             <p className="text-slate-600">
               Start cleanly in four straightforward steps — whether you manage one flat or a
@@ -449,12 +449,12 @@ function AboutPage({ onOpenAuth }: { onOpenAuth: (mode: 'login' | 'register') =>
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20 space-y-12 animate-fade-in">
       <div className="space-y-4 max-w-3xl">
-        <p className="text-sm font-medium text-[#087E8B]">About ORENZO</p>
+        <p className="text-sm font-medium text-[#087E8B]">About ANLOC</p>
         <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#101D3A]">
           Simplifying everyday rental management across India.
         </h1>
         <p className="text-base text-slate-600 leading-relaxed">
-          ORENZO is a PropTech platform designed to bring financial-grade clarity, trust, and
+          ANLOC is a PropTech platform designed to bring financial-grade clarity, trust, and
           simplicity to India’s residential rental and PG ecosystem. We replace scattered notebooks,
           manual follow-ups, and unverified payment screenshots with one dependable system built for
           both property owners and tenants.
@@ -517,7 +517,7 @@ function FeaturesPage({ onOpenAuth }: { onOpenAuth: (mode: 'login' | 'register')
           Focused tools for rent, rooms, beds, and upkeep.
         </h1>
         <p className="text-slate-600 leading-relaxed">
-          Every workflow inside ORENZO exists to save time on monthly rent administration while
+          Every workflow inside ANLOC exists to save time on monthly rent administration while
           keeping landlord and tenant records transparent and accurate.
         </p>
       </div>
@@ -569,7 +569,7 @@ function ForLandlordsPage({ onOpenAuth }: { onOpenAuth: (mode: 'login' | 'regist
           </h1>
           <p className="text-slate-600 leading-relaxed">
             Whether you own a single 2BHK apartment or manage multiple PG buildings across floors,
-            ORENZO gives you a dependable ledger for rent schedules, tenant agreements, expenses,
+            ANLOC gives you a dependable ledger for rent schedules, tenant agreements, expenses,
             and repair tracking.
           </p>
           <div>
@@ -661,7 +661,7 @@ function HowItWorksPage({ onOpenAuth }: { onOpenAuth: (mode: 'login' | 'register
       <div className="max-w-2xl space-y-3">
         <p className="text-sm font-medium text-[#087E8B]">Step-by-Step Workflow</p>
         <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#101D3A]">
-          How ORENZO connects landlords and tenants
+          How ANLOC connects landlords and tenants
         </h1>
       </div>
 
@@ -699,7 +699,7 @@ function HowItWorksPage({ onOpenAuth }: { onOpenAuth: (mode: 'login' | 'register
           onClick={() => onOpenAuth('register')}
           className="px-6 py-3 text-sm font-semibold text-white bg-[#087E8B] hover:bg-[#066670] rounded-lg"
         >
-          Get Started with ORENZO
+          Get Started with ANLOC
         </button>
       </div>
     </div>
@@ -773,7 +773,7 @@ function ContactPage({
         <div className="lg:col-span-5 space-y-5">
           <p className="text-sm font-medium text-[#087E8B]">Contact Us</p>
           <h1 className="text-3xl font-bold tracking-tight text-[#101D3A]">
-            Reach the ORENZO support desk
+            Reach the ANLOC support desk
           </h1>
           <p className="text-sm text-slate-600 leading-relaxed">
             Have a question about managing PG beds, onboarding properties, or connecting payment
@@ -963,7 +963,7 @@ function LegalPage({
           <>
             <section className="space-y-2">
               <h2 className="text-base font-semibold text-[#101D3A]">1. Data Collection & Purpose</h2>
-              <p>ORENZO collects only the information required to operate rental records, tenant-landlord links, digital receipts, maintenance requests, and support tickets. [Insert finalised DPO & DPDP Act compliance notice before production launch.]</p>
+              <p>ANLOC collects only the information required to operate rental records, tenant-landlord links, digital receipts, maintenance requests, and support tickets. [Insert finalised DPO & DPDP Act compliance notice before production launch.]</p>
             </section>
             <section className="space-y-2">
               <h2 className="text-base font-semibold text-[#101D3A]">2. Access Isolation</h2>
@@ -978,8 +978,8 @@ function LegalPage({
         {type === 'terms' && (
           <>
             <section className="space-y-2">
-              <h2 className="text-base font-semibold text-[#101D3A]">1. Role of ORENZO</h2>
-              <p>ORENZO provides software tools to organise rental properties, PG beds, agreements, rent schedules, receipts, and maintenance requests. [Have qualified Indian legal counsel review these terms prior to public release.]</p>
+              <h2 className="text-base font-semibold text-[#101D3A]">1. Role of ANLOC</h2>
+              <p>ANLOC provides software tools to organise rental properties, PG beds, agreements, rent schedules, receipts, and maintenance requests. [Have qualified Indian legal counsel review these terms prior to public release.]</p>
             </section>
             <section className="space-y-2">
               <h2 className="text-base font-semibold text-[#101D3A]">2. Payment Verification</h2>

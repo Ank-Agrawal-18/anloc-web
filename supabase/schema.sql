@@ -1,4 +1,4 @@
--- ORENZO Production Database Schema for Supabase (PostgreSQL)
+-- ANLOC Production Database Schema for Supabase (PostgreSQL)
 -- Includes Row Level Security (RLS) for Landlord, Tenant, and Admin isolation.
 -- Do NOT store plain-text passwords, OTPs, or payment secrets in this database.
 

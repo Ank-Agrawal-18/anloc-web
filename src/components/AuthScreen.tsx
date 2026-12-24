@@ -103,7 +103,7 @@ export function AuthScreen({
         ? fullName.trim() || 'Preview Landlord'
         : role === 'tenant'
         ? fullName.trim() || 'Preview Tenant'
-        : 'ORENZO Administrator (Preview)';
+        : 'ANLOC Administrator (Preview)';
 
     const session: UserSession = {
       id: role === 'landlord' ? 'usr_landlord_local' : role === 'tenant' ? 'usr_tenant_local' : 'usr_admin_local',
@@ -147,16 +147,16 @@ export function AuthScreen({
             <BrandLogo tone="light" size="lg" showText={false} />
             <h1 className="text-2xl font-bold tracking-tight text-[#101D3A]">
               {mode === 'role-select'
-                ? 'Choose your ORENZO role'
+                ? 'Choose your ANLOC role'
                 : mode === 'admin-login'
                 ? 'Authorised Admin Portal'
                 : mode === 'register'
-                ? 'Create your ORENZO account'
-                : 'Welcome back to ORENZO'}
+                ? 'Create your ANLOC account'
+                : 'Welcome back to ANLOC'}
             </h1>
             <p className="text-sm text-slate-600 max-w-sm">
               {mode === 'role-select'
-                ? 'Select how you plan to use ORENZO. Each role receives a dedicated dashboard and access boundary.'
+                ? 'Select how you plan to use ANLOC. Each role receives a dedicated dashboard and access boundary.'
                 : mode === 'admin-login'
                 ? 'Restricted administrative console for platform oversight, payment issues, ads, and support tickets.'
                 : 'Sign in with your Indian +91 mobile number and OTP.'}
@@ -203,7 +203,7 @@ export function AuthScreen({
                 <ShieldAlert className="h-4 w-4 text-[#B45309] shrink-0 mt-0.5" />
                 <p>
                   Production admin access requires server-verified role claims in Supabase RLS and
-                  authorised admin credentials configured via <span className="font-mono">ORENZO_ADMIN_PHONE</span>.
+                  authorised admin credentials configured via <span className="font-mono">ANLOC_ADMIN_PHONE</span>.
                   Never make this panel publicly accessible in production.
                 </p>
               </div>
@@ -362,7 +362,7 @@ export function AuthScreen({
                   }}
                   className="font-medium text-[#087E8B] hover:underline"
                 >
-                  {mode === 'login' ? 'New to ORENZO? Register' : 'Already registered? Login'}
+                  {mode === 'login' ? 'New to ANLOC? Register' : 'Already registered? Login'}
                 </button>
                 <button
                   type="button"

@@ -250,7 +250,7 @@ export interface IntegrationStatusResponse {
   };
 }
 
-export interface OrenzoDatabase {
+export interface AnlocDatabase {
   users: UserSession[];
   properties: Property[];
   rooms: Room[];
