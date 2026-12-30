@@ -74,7 +74,7 @@ export interface UserSession {
   city: string;
   state: string;
   businessName?: string;
-  authMode: 'sandbox_preview';
+  authMode: 'sandbox_preview' | 'supabase_live';
   authenticatedAt: string;
   linkedTenantId?: string;
 }
