@@ -1,3 +1,4 @@
+import { supabase } from '../lib/supabase';
 import { useEffect, useState } from 'react';
 import { ArrowLeft, Building2, Home, Info, Lock, Phone, ShieldAlert } from 'lucide-react';
 import { UserRole, UserSession } from '../types/anloc';
@@ -38,36 +39,62 @@ export function AuthScreen({
   }, [countdown]);
 
   const validateMobile = (val: string) => /^[6-9]\d{9}$/.test(val.trim());
+  const validateEmail = (val: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val.trim());
 
   const handleRequestOtp = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
     setServerMsg(null);
-    if (!validateMobile(mobile)) {
+
+    const cleanMobile = mobile.trim();
+    const cleanEmail = email.trim();
+    const usingMobile = cleanMobile.length > 0;
+
+    if (usingMobile && !validateMobile(cleanMobile)) {
       setError('Enter a valid 10-digit Indian mobile number starting with 6, 7, 8, or 9.');
+      return;
+    }
+    if (!usingMobile && !validateEmail(cleanEmail)) {
+      setError('Enter a valid 10-digit mobile number or a valid email address.');
       return;
     }
 
     setLoading(true);
     try {
-      const res = await fetch('/api/auth/otp/request', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ mobile: mobile.trim() }),
-      });
-      const data = await res.json();
-      if (res.status === 503) {
-        setServerMsg(data.message);
+      const { error: otpError } = usingMobile
+        ? await supabase.auth.signInWithOtp({
+            phone: `+91${cleanMobile}`,
+            options: {
+              data: {
+                full_name: fullName.trim() || undefined,
+                email: cleanEmail || undefined,
+              },
+            },
+          })
+        : await supabase.auth.signInWithOtp({
+            email: cleanEmail,
+            options: {
+              data: {
+                full_name: fullName.trim() || undefined,
+              },
+            },
+          });
+
+      if (otpError) {
+        setError(otpError.message);
         setOtpSent(false);
-      } else if (!res.ok) {
-        setError(data.error || 'Could not request OTP.');
-      } else {
-        setOtpSent(true);
-        setCountdown(data.resendAfterSeconds || 45);
-        setServerMsg(`OTP requested for ${data.maskedMobile}.`);
+        return;
       }
+
+      setOtpSent(true);
+      setCountdown(45);
+      setServerMsg(
+        usingMobile
+          ? `OTP requested for +91 ${cleanMobile}.`
+          : `OTP / verification link sent to ${cleanEmail}.`
+      );
     } catch {
-      setError('Network error while contacting OTP endpoint.');
+      setError('Unexpected error while requesting OTP from Supabase.');
     } finally {
       setLoading(false);
     }
@@ -76,21 +103,52 @@ export function AuthScreen({
   const handleVerifyOtp = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
-    if (!/^\d{6}$/.test(otp.trim())) {
+
+    const cleanOtp = otp.trim();
+    if (!/^\d{6}$/.test(cleanOtp)) {
       setError('Enter the 6-digit OTP.');
       return;
     }
+
+    const cleanMobile = mobile.trim();
+    const cleanEmail = email.trim();
+    const usingMobile = cleanMobile.length > 0;
+
     setLoading(true);
     try {
-      const res = await fetch('/api/auth/otp/verify', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ mobile: mobile.trim(), otp: otp.trim() }),
-      });
-      const data = await res.json();
-      setServerMsg(data.message || data.error || 'SMS provider verification required.');
+      const { data, error: verifyError } = usingMobile
+        ? await supabase.auth.verifyOtp({
+            phone: `+91${cleanMobile}`,
+            token: cleanOtp,
+            type: 'sms',
+          })
+        : await supabase.auth.verifyOtp({
+            email: cleanEmail,
+            token: cleanOtp,
+            type: 'email',
+          });
+
+      if (verifyError) {
+        setError(verifyError.message);
+        return;
+      }
+
+      if (data.user) {
+        onNotify('success', 'Verified! Signed in successfully.');
+        onCompleteAuth({
+          id: data.user.id,
+          fullName: fullName.trim() || data.user.user_metadata?.full_name || 'ANLOC User',
+          mobile: cleanMobile || data.user.phone?.replace('+91', '') || '',
+          email: cleanEmail || data.user.email || '',
+          role: 'landlord',
+          city: 'Bengaluru',
+          state: 'Karnataka',
+          authMode: 'sandbox_preview',
+          authenticatedAt: new Date().toISOString(),
+        });
+      }
     } catch {
-      setError('Network error verifying OTP.');
+      setError('Unexpected error verifying OTP.');
     } finally {
       setLoading(false);
     }
