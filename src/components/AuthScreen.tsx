@@ -38,8 +38,8 @@ export function AuthScreen({
     return () => window.clearTimeout(t);
   }, [countdown]);
 
-  const validateMobile = (val: string) => /^[6-9]\d{9}$/.test(val.trim());
-  const validateEmail = (val: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val.trim());
+const validateMobile = (val: string) => /^[6-9]\d{9}$/.test(val.trim());
+const validateEmail = (val: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val.trim());
 
   const handleRequestOtp = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -48,37 +48,27 @@ export function AuthScreen({
 
     const cleanMobile = mobile.trim();
     const cleanEmail = email.trim();
-    const usingMobile = cleanMobile.length > 0;
 
-    if (usingMobile && !validateMobile(cleanMobile)) {
+    if (!validateMobile(cleanMobile)) {
       setError('Enter a valid 10-digit Indian mobile number starting with 6, 7, 8, or 9.');
       return;
     }
-    if (!usingMobile && !validateEmail(cleanEmail)) {
-      setError('Enter a valid 10-digit mobile number or a valid email address.');
+    if (cleanEmail && !validateEmail(cleanEmail)) {
+      setError('Enter a valid email address or leave it blank.');
       return;
     }
 
     setLoading(true);
     try {
-      const { error: otpError } = usingMobile
-        ? await supabase.auth.signInWithOtp({
-            phone: `+91${cleanMobile}`,
-            options: {
-              data: {
-                full_name: fullName.trim() || undefined,
-                email: cleanEmail || undefined,
-              },
-            },
-          })
-        : await supabase.auth.signInWithOtp({
-            email: cleanEmail,
-            options: {
-              data: {
-                full_name: fullName.trim() || undefined,
-              },
-            },
-          });
+      const { error: otpError } = await supabase.auth.signInWithOtp({
+        phone: `+91${cleanMobile}`,
+        options: {
+          data: {
+            full_name: fullName.trim() || undefined,
+            contact_email: cleanEmail || undefined,
+          },
+        },
+      });
 
       if (otpError) {
         setError(otpError.message);
@@ -88,11 +78,7 @@ export function AuthScreen({
 
       setOtpSent(true);
       setCountdown(45);
-      setServerMsg(
-        usingMobile
-          ? `OTP requested for +91 ${cleanMobile}.`
-          : `OTP / verification link sent to ${cleanEmail}.`
-      );
+      setServerMsg(`OTP requested for +91 ${cleanMobile}.`);
     } catch {
       setError('Unexpected error while requesting OTP from Supabase.');
     } finally {
@@ -112,21 +98,14 @@ export function AuthScreen({
 
     const cleanMobile = mobile.trim();
     const cleanEmail = email.trim();
-    const usingMobile = cleanMobile.length > 0;
 
     setLoading(true);
     try {
-      const { data, error: verifyError } = usingMobile
-        ? await supabase.auth.verifyOtp({
-            phone: `+91${cleanMobile}`,
-            token: cleanOtp,
-            type: 'sms',
-          })
-        : await supabase.auth.verifyOtp({
-            email: cleanEmail,
-            token: cleanOtp,
-            type: 'email',
-          });
+      const { data, error: verifyError } = await supabase.auth.verifyOtp({
+        phone: `+91${cleanMobile}`,
+        token: cleanOtp,
+        type: 'sms',
+      });
 
       if (verifyError) {
         setError(verifyError.message);
@@ -134,16 +113,29 @@ export function AuthScreen({
       }
 
       if (data.user) {
+        const contactEmail =
+          cleanEmail ||
+          data.user.user_metadata?.contact_email ||
+          data.user.user_metadata?.email ||
+          '';
+
+        // If user entered a new email on login/register, save it to user_metadata
+        if (cleanEmail && cleanEmail !== data.user.user_metadata?.contact_email) {
+          await supabase.auth.updateUser({
+            data: { contact_email: cleanEmail },
+          });
+        }
+
         onNotify('success', 'Verified! Signed in successfully.');
         onCompleteAuth({
           id: data.user.id,
           fullName: fullName.trim() || data.user.user_metadata?.full_name || 'ANLOC User',
           mobile: cleanMobile || data.user.phone?.replace('+91', '') || '',
-          email: cleanEmail || data.user.email || '',
+          email: contactEmail,
           role: 'landlord',
           city: 'Bengaluru',
           state: 'Karnataka',
-          authMode: 'sandbox_preview',
+          authMode: 'supabase_live', // or match whatever union type UserSession allows
           authenticatedAt: new Date().toISOString(),
         });
       }
